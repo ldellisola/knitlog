@@ -6,11 +6,14 @@ import type { Override, Pattern, Project, Values } from "./types.ts";
 export interface Problem {
   where: string;
   message: string;
-  /** Sizes affected; absent when it is not about a size. */
+  /** Sizes affected. Absent when the file itself is wrong, rather than its numbers for a size. */
   sizes?: string[];
 }
 
 export const formatProblem = (p: Problem): string => `${p.sizes ? p.sizes.join(", ") + " " : ""}${p.where}: ${p.message}`;
+
+/** In a project, broken numbers (usually from an override) are only a warning: you may know better. */
+export const isWarning = (p: Problem): boolean => p.sizes !== undefined;
 
 type Report = (where: string, message: string) => void;
 

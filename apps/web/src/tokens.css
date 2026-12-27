@@ -1,0 +1,43 @@
+/* Navy wool, unbleached cream and one terracotta accent, after the Marius sweater. */
+:root {
+  color-scheme: light;
+  --bg: #edf0f3;
+  --surface: #ffffff;
+  --ink: #1c2640;
+  --muted: #5b6478;
+  --line: #cdd3dc;
+  --chip: #e2e7ee;
+  --accent: #a34e37;
+  --on-accent: #ffffff;
+  --band: #1f2a44;
+  --on-band: #ece5d7;
+  --on-band-muted: #b9bfcc;
+  --good: #3c6e57;
+  --warn-bg: #f7e9d2;
+  --warn-ink: #6b4410;
+  --chart-grid: #7d879d;
+  --font-head: "Josefin Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
+  --radius: 6px;
+  --page: 760px;
+  --tap: 48px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #141b2e;
+    --surface: #1d2640;
+    --ink: #ece5d7;
+    --muted: #a3aabb;
+    --line: #34405e;
+    --chip: #26314f;
+    --accent: #df8a70;
+    --on-accent: #1a120f;
+    --band: #0f1526;
+    --good: #86bfa3;
+    --warn-bg: #3a2f1c;
+    --warn-ink: #f0d3a0;
+    --chart-grid: #56607a;
+  }
+}
