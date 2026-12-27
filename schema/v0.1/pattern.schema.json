@@ -481,7 +481,7 @@
           },
           "minItems": 2,
           "maxItems": 2,
-          "description": "First and last column of the repeat. Columns count from the left, starting at 1."
+          "description": "First and last column of the repeat, counted from the left starting at 1. Cells outside it are worked once. Omit if the whole chart repeats."
         },
         "anchors": {
           "type": "object",
@@ -718,7 +718,7 @@
         },
         "worked": {
           "$ref": "#/$defs/worked",
-          "description": "Overrides the part from here if this step differs."
+          "description": "For a step worked differently from the rest of its part."
         },
         "work": {
           "type": "array",

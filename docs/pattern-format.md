@@ -36,6 +36,7 @@ A step with none of these is simply ticked off.
 ## Charts and stitches
 
 - `rows` are listed top first, as printed. Row 1 is the last string. Columns count from the left.
+- `repeat` is the part of the chart that repeats across; cells outside it are worked once.
 - Charts show the right side of the fabric. The library says how to work a stitch on the wrong side.
 - Each `legend` symbol has a `stitch`, a `yarn`, or both. The defaults are knit and the background yarn.
 - A stitch wider than one cell repeats its symbol: a 4-stitch cable is `FFFF`.
@@ -43,7 +44,7 @@ A step with none of these is simply ticked off.
 
 ## Checks beyond the schema
 
-A valid pattern must also pass these, for every size:
+A valid pattern must also pass these, for every size. They are implemented in `packages/core`.
 
 1. Per-size arrays are as long as `sizes`.
 2. Every `{name}` has a value, and every referenced id exists.
