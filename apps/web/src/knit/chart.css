@@ -1,0 +1,151 @@
+.kn-chart {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-head);
+}
+.kn-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.kn-chart-name {
+  font-weight: 600;
+}
+.kn-chart-name::first-letter {
+  text-transform: uppercase;
+}
+.kn-chart-zoom {
+  display: flex;
+}
+.kn-chart-zoom button {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.kn-chart-zoom button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.kn-chart-zoom svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.kn-chart-notes {
+  margin: 0 0 8px;
+  font: 0.95rem / 1.45 var(--font-body);
+  color: var(--muted);
+}
+.kn-chart-scroll {
+  overflow: auto;
+  margin-top: 0.4rem;
+  overscroll-behavior-x: contain;
+}
+.kn-chart-follow {
+  max-height: min(46vh, 460px);
+}
+.kn-chart-scroll > svg {
+  display: block;
+  max-width: none;
+  height: auto;
+}
+.kn-cell {
+  stroke: var(--chart-grid);
+  stroke-width: 0.8;
+}
+.kn-cell-none {
+  fill: var(--chip);
+}
+.kn-symbol {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kn-symbol-text {
+  fill: currentColor;
+  font-family: var(--font-head);
+  font-weight: 600;
+}
+.kn-chart-worked {
+  fill: var(--bg);
+  opacity: 0.66;
+}
+.kn-chart-row,
+.kn-chart-repeat text,
+.kn-chart-anchor text {
+  font: 400 11.5px var(--font-head);
+  fill: var(--muted);
+}
+.kn-chart-row-now {
+  font-weight: 700;
+  fill: var(--ink);
+}
+.kn-chart-repeat path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.kn-chart-anchor path {
+  fill: var(--ink);
+}
+.kn-chart-now rect {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.6;
+}
+.kn-chart-now rect.kn-chart-now-halo {
+  stroke: var(--surface);
+  stroke-width: 5;
+}
+.kn-chart-now path {
+  fill: var(--accent);
+}
+.kn-key summary {
+  width: fit-content;
+  padding: 0.8rem 1rem 0.5rem 0;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.kn-key ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kn-key button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 0.95rem var(--font-head);
+  cursor: pointer;
+}
+.kn-key button[aria-expanded="true"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.kn-key-help {
+  margin: 0 0 8px;
+  font: 1rem / 1.45 var(--font-body);
+}
+.kn-swatch {
+  flex: none;
+  height: 22px;
+}

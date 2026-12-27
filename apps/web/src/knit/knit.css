@@ -1,0 +1,621 @@
+.ui-shell:has(.kn-page) {
+  --page: 1080px;
+}
+/* The bar covers the bottom, but focusing its own buttons must not move the page. */
+html:has(.kn-bar) {
+  scroll-padding-block: 0;
+}
+.kn-step :focus-visible {
+  scroll-margin-block: 5rem 13rem;
+}
+.kn-no-scroll {
+  overflow: hidden;
+}
+.kn-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  /* Together with the header this fills the screen, so the bar is at the bottom of short steps too. */
+  min-height: calc(100dvh - var(--tap));
+  max-width: calc(var(--page) + 2rem);
+  margin-inline: auto;
+  padding: 0.5rem 1rem 0;
+}
+.kn-quiet {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.kn-message {
+  align-items: flex-start;
+  padding-top: 3rem;
+}
+
+.kn-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.kn-top h1 {
+  padding-top: 0.25rem;
+  font-size: 1.125rem;
+}
+.kn-top h1 span {
+  margin-left: 0.6rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+.kn-tools {
+  display: flex;
+  gap: 1.5rem;
+}
+.kn-tools button {
+  min-height: var(--tap);
+  padding: 0.25rem 0 0;
+  border: 0;
+  background: none;
+  font: 600 1rem/1.2 var(--font-head);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+.kn-tools .kn-awake {
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: none;
+}
+@media (width < 700px) {
+  .kn-tools {
+    width: 100%;
+    margin-top: -0.35rem;
+  }
+  .kn-tools .kn-awake {
+    margin-left: auto;
+  }
+}
+
+.kn-status:empty {
+  margin-bottom: -0.75rem;
+}
+.kn-just-done {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-left: 4px solid var(--good);
+  padding-left: 0.75rem;
+}
+.kn-just-done p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.kn-just-done .ui-btn {
+  flex: none;
+}
+
+/* The step */
+.kn-step {
+  display: grid;
+  gap: 1rem;
+  flex: 1;
+  align-content: start;
+  padding-bottom: 1.5rem;
+}
+.kn-now {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  max-width: 40rem;
+  min-width: 0;
+}
+.kn-where {
+  color: var(--muted);
+  font-family: var(--font-head);
+}
+.kn-where span {
+  margin-right: 0.6rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.kn-now h2 {
+  font: 500 clamp(1.4rem, 1.2rem + 1vw, 1.75rem) / 1.35 var(--font-body);
+  text-wrap: pretty;
+}
+.kn-now h2:focus {
+  outline: none;
+}
+.kn-change strong,
+.kn-note strong {
+  font: 600 1rem var(--font-head);
+}
+.kn-tip,
+.kn-note {
+  color: var(--muted);
+}
+.kn-note {
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--line);
+}
+.kn-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  margin: 0;
+  font-family: var(--font-head);
+}
+.kn-facts dt {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.kn-facts dd {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.kn-facts small {
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+@media (width < 700px) {
+  .kn-facts > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.5rem;
+  }
+  .kn-facts dd {
+    font-size: 1.15rem;
+  }
+}
+.kn-repeat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+  border-block: 1px solid var(--line);
+}
+.kn-repeat-count {
+  font: 600 1.25rem/1.25 var(--font-head);
+}
+.kn-repeat-count span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+.kn-repeat .ui-actions {
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+}
+.kn-repeat .ui-btn {
+  padding-inline: 0.75rem;
+}
+.kn-after {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  max-width: 40rem;
+}
+
+/* The row */
+.kn-row {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  min-width: 0;
+}
+.kn-row-title {
+  font: 600 1.35rem var(--font-head);
+}
+.kn-shaping {
+  padding: 0.9rem 1rem 0.75rem;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.kn-shaping-text {
+  font: 600 1.35rem/1.25 var(--font-head);
+}
+.kn-shaping-count {
+  font: 400 1.2rem/1.35 var(--font-head);
+}
+.kn-shaping-next {
+  padding: 0.6rem 0.9rem 0.5rem;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+}
+.kn-shaping-next strong,
+.kn-shaping-next span {
+  font: 600 1rem var(--font-head);
+}
+.kn-shaping-next span {
+  display: block;
+  font-weight: 400;
+}
+.kn-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+.kn-direction {
+  font: 600 1.1rem/1.3 var(--font-head);
+}
+.kn-direction span {
+  margin-left: 0.6rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.kn-direction svg {
+  width: 28px;
+  height: 12px;
+  margin-right: 0.45rem;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.kn-toggle,
+.kn-about {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--tap);
+  font-family: var(--font-head);
+  cursor: pointer;
+}
+.kn-toggle input,
+.kn-about input,
+.kn-check input {
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.kn-panels {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: panel;
+}
+.kn-panel {
+  min-width: 0;
+}
+.kn-panels-many .kn-panel {
+  position: relative;
+  padding: 0.75rem 0 0 2.25rem;
+  border-top: 1px solid var(--line);
+  counter-increment: panel;
+}
+.kn-panels-many .kn-panel::before {
+  content: counter(panel);
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font: 600 1.6rem/1.1 var(--font-head);
+}
+.kn-panel h3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  font-size: 1.05rem;
+}
+.kn-panel h3 span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.kn-written {
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+.kn-panel .kn-written {
+  margin-block: 0.4rem;
+}
+
+@media (width >= 900px) {
+  .kn-step-wide {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: auto 1fr;
+    gap: 1.5rem 3rem;
+  }
+  .kn-step-wide .kn-row {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+
+/* The bar in thumb reach */
+.kn-bar {
+  position: sticky;
+  z-index: 5;
+  bottom: 0;
+  margin-inline: calc(50% - 50vw);
+  padding: 0.6rem max(1rem, env(safe-area-inset-right)) calc(0.75rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  background: var(--band);
+  color: var(--on-band);
+}
+.kn-bar :focus-visible {
+  outline-color: var(--on-band);
+}
+.kn-bar-inner {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+.kn-count {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--tap);
+  font-family: var(--font-head);
+}
+.kn-count > div {
+  margin-right: auto;
+}
+.kn-count p {
+  padding-top: 0.3rem;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.kn-count strong {
+  font-size: 2.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.kn-set {
+  min-width: 2.75rem;
+  min-height: var(--tap);
+  padding: 0.25rem 0 0;
+  border: 0;
+  background: none;
+  color: var(--on-band-muted);
+  font-size: 1rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+.kn-stitch-row {
+  display: block;
+  width: 100%;
+}
+.kn-bar-note {
+  font-size: 0.95rem;
+}
+.kn-bar-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+.kn-main-btn,
+.kn-undo {
+  min-height: 72px;
+  padding: 0.3rem 1rem 0;
+  border-radius: var(--radius);
+  font: 600 1.5rem/1.1 var(--font-head);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.kn-main-btn {
+  flex: 1;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.kn-main-btn:active {
+  background: color-mix(in srgb, var(--accent) 80%, var(--on-band));
+}
+.kn-undo {
+  flex: 0 0 5.5rem;
+  border: 1.5px solid var(--on-band-muted);
+  background: none;
+  color: inherit;
+  font-size: 1.1rem;
+}
+.kn-undo:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Sheets */
+.kn-sheet {
+  width: 100%;
+  max-width: none;
+  max-height: 88dvh;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-top: 6px solid var(--accent);
+  background: var(--surface);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.kn-sheet::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+.kn-sheet-inner {
+  display: grid;
+  gap: 1.5rem;
+  padding: 0 1rem calc(1.5rem + env(safe-area-inset-bottom));
+}
+.kn-sheet-head {
+  position: sticky;
+  z-index: 1;
+  top: -1px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.kn-sheet-inner > .ui-btn {
+  justify-self: start;
+}
+@media (width >= 700px) {
+  .kn-sheet {
+    width: 30rem;
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    border-top: 0;
+    border-left: 6px solid var(--accent);
+  }
+  .kn-sheet-inner {
+    padding-inline: 1.5rem;
+  }
+}
+
+.kn-list-part h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.25rem;
+  font-size: 1.15rem;
+}
+.kn-list-part h3 span {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+.kn-list-part ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kn-list-part li {
+  display: flex;
+  border-top: 1px solid var(--line);
+}
+.kn-list-part li.kn-list-now {
+  background: var(--chip);
+}
+.kn-check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.25rem;
+  min-height: 3.5rem;
+  cursor: pointer;
+}
+.kn-list-part li button {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: 0.5rem 0.5rem 0.5rem 0.25rem;
+  border: 0;
+  background: none;
+  text-align: left;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.kn-list-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.kn-list-status {
+  color: var(--accent);
+  font: 600 0.95rem/1.4 var(--font-head);
+}
+
+.kn-section {
+  display: grid;
+  gap: 0.75rem;
+}
+.kn-section h3 {
+  font-size: 1.15rem;
+}
+.kn-section ul,
+.kn-stitches {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kn-section .kn-plain {
+  gap: 0.25rem;
+}
+.kn-materials li {
+  display: flex;
+  gap: 0.75rem;
+}
+.kn-materials strong,
+.kn-materials div span {
+  display: block;
+  line-height: 1.4;
+}
+.kn-materials div span {
+  color: var(--muted);
+}
+.kn-stitches dt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: 600 1rem var(--font-head);
+}
+.kn-stitches dd {
+  margin: 0.2rem 0 0;
+}
+.kn-notes li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+.kn-notes li > div:first-child {
+  flex: 1 1 12rem;
+}
+.kn-notes:empty {
+  display: none;
+}
+.kn-note-form,
+.kn-set-form {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+.kn-note-form .ui-field,
+.kn-set-form .ui-field {
+  width: 100%;
+}
+.kn-note-form textarea {
+  min-height: 5rem;
+}
+.kn-set-form .ui-input {
+  width: 9rem;
+  font: 600 1.6rem var(--font-head);
+}
+
+.kn-finished {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+.kn-finished-band {
+  width: 100%;
+  padding: 1rem;
+  background: var(--band);
+}
+.kn-finished h2 {
+  font-size: 1.75rem;
+}
+.kn-finished h2:focus {
+  outline: none;
+}

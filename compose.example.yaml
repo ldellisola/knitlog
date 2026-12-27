@@ -1,0 +1,40 @@
+# Copy to compose.yaml, then replace knitlog.example.com and the login address.
+services:
+  knitlog:
+    image: ghcr.io/ldellisola/knitlog:latest
+    restart: unless-stopped
+    volumes:
+      - data:/data
+    networks: [traefik]
+    # Do not add "ports": that would be a way in without the login.
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: traefik
+      traefik.http.services.knitlog.loadbalancer.server.port: "3000"
+
+      traefik.http.routers.knitlog.rule: Host(`knitlog.example.com`)
+      traefik.http.routers.knitlog.entrypoints: websecure
+      traefik.http.routers.knitlog.tls.certresolver: letsencrypt
+
+      # THE LOGIN. knitlog has none of its own: without this line, anyone who
+      # finds the address can read, change and delete everything.
+      traefik.http.routers.knitlog.middlewares: knitlog-login
+
+      # Your login service, here Authelia. If Traefik already has a login
+      # middleware, name it above instead (for example login@file) and remove these.
+      traefik.http.middlewares.knitlog-login.forwardauth.address: http://authelia:9091/api/authz/forward-auth
+      traefik.http.middlewares.knitlog-login.forwardauth.trustForwardHeader: "true"
+
+      # No login for the app's name and icons: phones fetch them without cookies
+      # when installing it. They contain nothing private.
+      traefik.http.routers.knitlog-install.rule: Host(`knitlog.example.com`) && (Path(`/manifest.webmanifest`) || PathRegexp(`^/(apple-touch-)?icon[a-z0-9-]*\.(png|svg)$`))
+      traefik.http.routers.knitlog-install.entrypoints: websecure
+      traefik.http.routers.knitlog-install.tls.certresolver: letsencrypt
+
+volumes:
+  data:
+
+networks:
+  # The network Traefik is on.
+  traefik:
+    external: true

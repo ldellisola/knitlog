@@ -32,11 +32,13 @@ export interface StitchPattern {
   multiple?: number;
   plus?: number;
   rows: string[];
+  values?: Values;
 }
 
 export interface Panel {
   chart?: string;
   stitchPattern?: string;
+  /** When the step starts. */
   stitches: PerSize<number>;
 }
 
@@ -46,6 +48,8 @@ export interface Work {
   panels?: Panel[];
   times?: PerSize<number>;
   loop?: boolean;
+  /** Start after the row where the same pattern stopped earlier in this part. */
+  continues?: boolean;
   fit?: "repeat" | "anchored";
   anchor?: string;
   sizes?: string[];
@@ -68,6 +72,7 @@ export interface Step {
   tip?: string;
   sizes?: string[];
   worked?: "round" | "flat";
+  firstRow?: "right-side" | "wrong-side";
   work?: Work[];
   rows?: PerSize<number>;
   length?: { cm: PerSize<number>; from: "step" | "part" };

@@ -17,6 +17,8 @@ export interface ProjectRecord {
 
 /** GET /api/state */
 export interface ServerState {
+  /** Made with the database. Another id means that the server lost its data, not that you deleted everything on another device. */
+  database: string;
   /** Every stored version of every pattern. */
   patterns: StoredPattern[];
   projects: ProjectRecord[];
@@ -29,6 +31,8 @@ export type ProgressPatch = Record<string, StepProgress & { at: string }>;
 export interface ProjectUpdate {
   project: Project;
   at: string;
+  /** When each step in project.progress changed. Without it that counts as changed at `at`. */
+  progressAt?: Record<string, string>;
 }
 
 /** Per step, the latest change wins. Ties keep what is already there. */
@@ -44,9 +48,9 @@ export function mergeProgress(record: ProjectRecord, patch: ProgressPatch): Proj
 }
 
 /** Everything except progress: the latest change wins. Progress in the update only counts for a new project. */
-export function mergeSettings(record: ProjectRecord | undefined, { project, at }: ProjectUpdate): ProjectRecord {
+export function mergeSettings(record: ProjectRecord | undefined, { project, at, progressAt: times }: ProjectUpdate): ProjectRecord {
   if (!record) {
-    const progressAt = Object.fromEntries(Object.keys(project.progress ?? {}).map((k) => [k, at]));
+    const progressAt = Object.fromEntries(Object.keys(project.progress ?? {}).map((k) => [k, times?.[k] ?? at]));
     return { project, settingsAt: at, progressAt };
   }
   if (record.settingsAt >= at) return record;

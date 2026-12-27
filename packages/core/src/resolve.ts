@@ -22,6 +22,7 @@ export interface ResolvedStep {
   text: string;
   tip?: string;
   worked: "round" | "flat";
+  firstRow?: "right-side" | "wrong-side";
   work: ResolvedWork[];
   /** Known number of rows. Undefined when worked to a length or simply done. */
   rows?: number;
@@ -46,17 +47,22 @@ export interface ResolvedPattern extends Omit<Pattern, "parts" | "charts" | "sti
   stitchPatterns: StitchPattern[];
 }
 
+/** The value for one size, by its place in `sizes`. */
 export function pick<T>(value: PerSize<T> | undefined, size: number): T | undefined {
   return (Array.isArray(value) ? value[size] : value) ?? undefined;
 }
 
 export const placeholders = (text: string): string[] => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]!);
 
-function fill(text: string, values: Values | undefined, size: number): string {
+export function fill(text: string, values: Values | undefined, size: number): string {
   return text.replace(/\{(\w+)\}/g, (whole, name: string) => String(pick(values?.[name], size) ?? whole));
 }
 
-/** Sets one override on a step. Returns false if the step has no such field. */
+/** The same limits as the schema: one mistyped number must not ask for a billion rows. */
+const MAX_COUNT = 10_000;
+const LOWEST: Record<string, number> = { rows: 0, stitchCount: 0, times: 0, start: 1, every: 1, change: -MAX_COUNT };
+
+/** Sets one override on a step. Returns false, and changes nothing, if the step has no such field or the value cannot be used there. */
 export function applyOverride(step: Step, { field, value }: Override): boolean {
   const [head, ...rest] = field.split(".");
   if (head === "text") {
@@ -65,11 +71,13 @@ export function applyOverride(step: Step, { field, value }: Override): boolean {
     return true;
   }
   if (head === "values") {
-    if (step.values?.[rest[0]!] === undefined) return false;
+    if (!step.values || !Object.hasOwn(step.values, rest[0]!)) return false;
     step.values[rest[0]!] = value;
     return true;
   }
   if (typeof value !== "number") return false;
+  const lowest = LOWEST[rest.at(-1) ?? head!];
+  if (lowest !== undefined && !(Number.isInteger(value) && value >= lowest && value <= MAX_COUNT)) return false;
   if (head === "shaping") {
     const shaping = step.shaping?.[Number(rest[0])];
     const key = rest[1] as "start" | "every" | "times" | "change";
@@ -113,11 +121,14 @@ export function resolvePattern(pattern: Pattern, size: string, overrides: Overri
     const step = structuredClone(original);
     for (const o of overrides) if (o.part === part.id && o.step === step.id) applyOverride(step, o);
 
-    const work = (step.work ?? []).filter(forSize).map(({ sizes: _, times, panels, ...w }): ResolvedWork => ({
-      ...w,
-      times: pick(times, at) ?? 1,
-      ...(panels && { panels: panels.map((p) => ({ ...p, stitches: pick(p.stitches, at) ?? 0 })) }),
-    }));
+    const timesHere = (w: Work) => (w.times === undefined ? 1 : (pick(w.times, at) ?? 0));
+    const work = (step.work ?? [])
+      .filter((w) => forSize(w) && timesHere(w) > 0)
+      .map(({ sizes: _, panels, ...w }): ResolvedWork => ({
+        ...w,
+        times: timesHere(w),
+        ...(panels && { panels: panels.map((p) => ({ ...p, stitches: pick(p.stitches, at) ?? 0 })) }),
+      }));
     const finite = work.length > 0 && work.every((w) => !w.loop && !w.panels);
     const cm = pick(step.length?.cm, at);
     const times = pick(step.repeat?.times, at);
@@ -126,6 +137,7 @@ export function resolvePattern(pattern: Pattern, size: string, overrides: Overri
       text: fill(step.text, step.values, at),
       tip: step.tip && fill(step.tip, step.values, at),
       worked: step.worked ?? part.worked,
+      firstRow: step.firstRow,
       work,
       rows: pick(step.rows, at) ?? (finite ? work.reduce((n, w) => n + height(w) * w.times, 0) : undefined),
       length: step.length && cm !== undefined ? { cm, from: step.length.from } : undefined,
@@ -141,7 +153,7 @@ export function resolvePattern(pattern: Pattern, size: string, overrides: Overri
     ...pattern,
     size,
     charts,
-    stitchPatterns,
+    stitchPatterns: stitchPatterns.map((p) => ({ ...p, rows: p.rows.map((row) => fill(row, p.values, at)) })),
     parts: pattern.parts.map((part) => ({
       ...part,
       make: part.make ?? 1,

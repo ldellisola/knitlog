@@ -19,6 +19,8 @@ describe("merging", () => {
     const newer = mergeSettings(record(), { project: { ...scarfProject(), name: "Gift", progress: {} }, at: t(30) });
     expect(newer.project.name).toBe("Gift");
     expect(newer.project.progress).toEqual(scarfProject().progress);
+    const old = mergeSettings(undefined, { project: scarfProject(), at: t(30), progressAt: { "scarf#1/main": t(20) } });
+    expect(old.progressAt).toMatchObject({ "scarf#1/main": t(20), "scarf#1/cast-on": t(30) });
     expect(mergeSettings(newer, { project: scarfProject(), at: t(20) })).toBe(newer);
   });
 });

@@ -3,15 +3,15 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "workspaces": [
     "packages/*",
     "apps/*"
   ],
   "scripts": {
-    "test": "npm test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "test": "npm test --workspaces && vitest run --root skill",
+    "typecheck": "npm run typecheck --workspaces && tsc -p skill"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

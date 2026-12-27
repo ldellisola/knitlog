@@ -1,0 +1,15 @@
+.git
+.github
+docs
+**/node_modules
+**/dist
+**/test
+**/e2e
+**/test-results
+**/playwright-report
+**/*.tsbuildinfo
+data
+apps/api/data
+*.md
+Dockerfile
+compose*.yaml

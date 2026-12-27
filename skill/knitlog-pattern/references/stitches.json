@@ -1,0 +1,207 @@
+{
+  "k": {
+    "name": "Knit",
+    "abbr": "k",
+    "uses": 1,
+    "makes": 1,
+    "instructions": "Knit 1.",
+    "wrongSide": "Purl 1."
+  },
+  "p": {
+    "name": "Purl",
+    "abbr": "p",
+    "uses": 1,
+    "makes": 1,
+    "instructions": "Purl 1.",
+    "wrongSide": "Knit 1."
+  },
+  "k-tbl": {
+    "name": "Knit through back loop",
+    "abbr": "k tbl",
+    "uses": 1,
+    "makes": 1,
+    "instructions": "Knit 1 through the back loop.",
+    "wrongSide": "Purl 1 through the back loop."
+  },
+  "p-tbl": {
+    "name": "Purl through back loop",
+    "abbr": "p tbl",
+    "uses": 1,
+    "makes": 1,
+    "instructions": "Purl 1 through the back loop.",
+    "wrongSide": "Knit 1 through the back loop."
+  },
+  "sl": {
+    "name": "Slip",
+    "abbr": "sl",
+    "uses": 1,
+    "makes": 1,
+    "instructions": "Slip 1 purlwise with yarn in back.",
+    "wrongSide": "Slip 1 purlwise with yarn in front."
+  },
+  "yo": {
+    "name": "Yarn over",
+    "abbr": "yo",
+    "uses": 0,
+    "makes": 1,
+    "instructions": "Bring the yarn over the right needle."
+  },
+  "m1l": {
+    "name": "Make 1 left",
+    "abbr": "m1l",
+    "uses": 0,
+    "makes": 1,
+    "instructions": "Lift the bar between stitches from front to back and knit it through the back loop.",
+    "wrongSide": "Lift the bar between stitches from front to back and purl it through the back loop."
+  },
+  "m1r": {
+    "name": "Make 1 right",
+    "abbr": "m1r",
+    "uses": 0,
+    "makes": 1,
+    "instructions": "Lift the bar between stitches from back to front and knit it through the front loop.",
+    "wrongSide": "Lift the bar between stitches from back to front and purl it through the front loop."
+  },
+  "kfb": {
+    "name": "Knit front and back",
+    "abbr": "kfb",
+    "uses": 1,
+    "makes": 2,
+    "width": 2,
+    "instructions": "Knit into the front and then the back of the same stitch.",
+    "wrongSide": "Purl into the front and then the back of the same stitch."
+  },
+  "k2tog": {
+    "name": "Knit 2 together",
+    "abbr": "k2tog",
+    "uses": 2,
+    "makes": 1,
+    "instructions": "Knit 2 together; leans right.",
+    "wrongSide": "Purl 2 together."
+  },
+  "ssk": {
+    "name": "Slip, slip, knit",
+    "abbr": "ssk",
+    "uses": 2,
+    "makes": 1,
+    "instructions": "Slip 2 knitwise one at a time, then knit them together through the back loops; leans left.",
+    "wrongSide": "Slip 2 knitwise one at a time, return them, then purl them together through the back loops."
+  },
+  "p2tog": {
+    "name": "Purl 2 together",
+    "abbr": "p2tog",
+    "uses": 2,
+    "makes": 1,
+    "instructions": "Purl 2 together.",
+    "wrongSide": "Knit 2 together."
+  },
+  "k3tog": {
+    "name": "Knit 3 together",
+    "abbr": "k3tog",
+    "uses": 3,
+    "makes": 1,
+    "instructions": "Knit 3 together; leans right.",
+    "wrongSide": "Purl 3 together."
+  },
+  "sk2p": {
+    "name": "Slip, knit 2 together, pass over",
+    "abbr": "sk2p",
+    "uses": 3,
+    "makes": 1,
+    "instructions": "Slip 1 knitwise, knit 2 together, pass the slipped stitch over; leans left.",
+    "wrongSide": "Purl 2 together, slip the result back to the left needle, pass the next stitch over it, then slip it to the right needle again."
+  },
+  "cdd": {
+    "name": "Centred double decrease",
+    "abbr": "cdd",
+    "uses": 3,
+    "makes": 1,
+    "instructions": "Slip 2 together knitwise, knit 1, pass both slipped stitches over.",
+    "wrongSide": "Slip 2 together as if to purl them together through the back loops, purl 1, pass both slipped stitches over."
+  },
+  "rt": {
+    "name": "Right twist",
+    "abbr": "rt",
+    "uses": 2,
+    "makes": 2,
+    "width": 2,
+    "instructions": "Knit 2 together but leave them on the needle, knit the first stitch again, then slip both off."
+  },
+  "lt": {
+    "name": "Left twist",
+    "abbr": "lt",
+    "uses": 2,
+    "makes": 2,
+    "width": 2,
+    "instructions": "Knit the second stitch through the back loop, then knit the first stitch, and slip both off."
+  },
+  "c4f": {
+    "name": "Cable 4 front",
+    "abbr": "c4f",
+    "uses": 4,
+    "makes": 4,
+    "width": 4,
+    "instructions": "Slip 2 to a cable needle and hold in front, knit 2, knit 2 from the cable needle; leans left."
+  },
+  "c4b": {
+    "name": "Cable 4 back",
+    "abbr": "c4b",
+    "uses": 4,
+    "makes": 4,
+    "width": 4,
+    "instructions": "Slip 2 to a cable needle and hold in back, knit 2, knit 2 from the cable needle; leans right."
+  },
+  "c6f": {
+    "name": "Cable 6 front",
+    "abbr": "c6f",
+    "uses": 6,
+    "makes": 6,
+    "width": 6,
+    "instructions": "Slip 3 to a cable needle and hold in front, knit 3, knit 3 from the cable needle; leans left."
+  },
+  "c6b": {
+    "name": "Cable 6 back",
+    "abbr": "c6b",
+    "uses": 6,
+    "makes": 6,
+    "width": 6,
+    "instructions": "Slip 3 to a cable needle and hold in back, knit 3, knit 3 from the cable needle; leans right."
+  },
+  "c8f": {
+    "name": "Cable 8 front",
+    "abbr": "c8f",
+    "uses": 8,
+    "makes": 8,
+    "width": 8,
+    "instructions": "Slip 4 to a cable needle and hold in front, knit 4, knit 4 from the cable needle; leans left."
+  },
+  "c8b": {
+    "name": "Cable 8 back",
+    "abbr": "c8b",
+    "uses": 8,
+    "makes": 8,
+    "width": 8,
+    "instructions": "Slip 4 to a cable needle and hold in back, knit 4, knit 4 from the cable needle; leans right."
+  },
+  "bobble": {
+    "name": "Bobble",
+    "abbr": "mb",
+    "uses": 1,
+    "makes": 1,
+    "instructions": "Knit into the front, back and front of the stitch, turn, purl 3, turn, slip 1, knit 2 together, pass the slipped stitch over."
+  },
+  "bo": {
+    "name": "Bind off",
+    "abbr": "bo",
+    "uses": 1,
+    "makes": 0,
+    "instructions": "Bind off 1."
+  },
+  "none": {
+    "name": "No stitch",
+    "abbr": "-",
+    "uses": 0,
+    "makes": 0,
+    "instructions": "Skip this cell; there is no stitch here."
+  }
+}

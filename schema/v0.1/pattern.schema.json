@@ -325,7 +325,9 @@
     "count": {
       "oneOf": [
         {
-          "type": "integer"
+          "type": "integer",
+          "minimum": -10000,
+          "maximum": 10000
         },
         {
           "type": "array",
@@ -333,7 +335,9 @@
           "items": {
             "oneOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": -10000,
+                "maximum": 10000
               },
               {
                 "type": "null"
@@ -527,7 +531,13 @@
             "type": "string",
             "minLength": 1
           },
-          "description": "Written rows in the order they are knitted."
+          "description": "Written rows in the order they are knitted. {name} is replaced by values.name for the chosen size."
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/value"
+          }
         }
       }
     },
@@ -547,7 +557,8 @@
           "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
         },
         "stitches": {
-          "$ref": "#/$defs/count"
+          "$ref": "#/$defs/count",
+          "description": "Stitches it covers when the step starts."
         }
       },
       "oneOf": [
@@ -582,7 +593,7 @@
           "items": {
             "$ref": "#/$defs/panel"
           },
-          "description": "Patterns side by side in the same row, in knitting order. Each repeats on its own row cycle."
+          "description": "Patterns side by side in the same row, in knitting order. Each repeats on its own row cycle until the step ends, so this must be the last item."
         },
         "times": {
           "$ref": "#/$defs/count",
@@ -591,6 +602,10 @@
         "loop": {
           "type": "boolean",
           "description": "Keep repeating until the step ends."
+        },
+        "continues": {
+          "type": "boolean",
+          "description": "Start at the row after the one where the same chart or stitch pattern stopped earlier in this part, instead of at row 1. Needs loop or panels."
         },
         "fit": {
           "enum": [
@@ -648,11 +663,13 @@
         "start": {
           "type": "integer",
           "minimum": 1,
+          "maximum": 10000,
           "description": "Row of the step where it first happens."
         },
         "every": {
           "type": "integer",
           "minimum": 1,
+          "maximum": 10000,
           "description": "Then every this many rows."
         },
         "times": {
@@ -719,6 +736,13 @@
         "worked": {
           "$ref": "#/$defs/worked",
           "description": "For a step worked differently from the rest of its part."
+        },
+        "firstRow": {
+          "enum": [
+            "right-side",
+            "wrong-side"
+          ],
+          "description": "Which side the step starts on when knitting flat. Goes before what the charts say."
         },
         "work": {
           "type": "array",
@@ -816,6 +840,7 @@
         "make": {
           "type": "integer",
           "minimum": 1,
+          "maximum": 100,
           "default": 1,
           "description": "How many to knit, e.g. 2 sleeves. Tracked separately."
         },

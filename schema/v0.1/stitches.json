@@ -51,14 +51,16 @@
     "abbr": "m1l",
     "uses": 0,
     "makes": 1,
-    "instructions": "Lift the bar between stitches from front to back and knit it through the back loop."
+    "instructions": "Lift the bar between stitches from front to back and knit it through the back loop.",
+    "wrongSide": "Lift the bar between stitches from front to back and purl it through the back loop."
   },
   "m1r": {
     "name": "Make 1 right",
     "abbr": "m1r",
     "uses": 0,
     "makes": 1,
-    "instructions": "Lift the bar between stitches from back to front and knit it through the front loop."
+    "instructions": "Lift the bar between stitches from back to front and knit it through the front loop.",
+    "wrongSide": "Lift the bar between stitches from back to front and purl it through the front loop."
   },
   "kfb": {
     "name": "Knit front and back",
@@ -66,7 +68,8 @@
     "uses": 1,
     "makes": 2,
     "width": 2,
-    "instructions": "Knit into the front and then the back of the same stitch."
+    "instructions": "Knit into the front and then the back of the same stitch.",
+    "wrongSide": "Purl into the front and then the back of the same stitch."
   },
   "k2tog": {
     "name": "Knit 2 together",
@@ -105,14 +108,16 @@
     "abbr": "sk2p",
     "uses": 3,
     "makes": 1,
-    "instructions": "Slip 1 knitwise, knit 2 together, pass the slipped stitch over; leans left."
+    "instructions": "Slip 1 knitwise, knit 2 together, pass the slipped stitch over; leans left.",
+    "wrongSide": "Purl 2 together, slip the result back to the left needle, pass the next stitch over it, then slip it to the right needle again."
   },
   "cdd": {
     "name": "Centred double decrease",
     "abbr": "cdd",
     "uses": 3,
     "makes": 1,
-    "instructions": "Slip 2 together knitwise, knit 1, pass both slipped stitches over."
+    "instructions": "Slip 2 together knitwise, knit 1, pass both slipped stitches over.",
+    "wrongSide": "Slip 2 together as if to purl them together through the back loops, purl 1, pass both slipped stitches over."
   },
   "rt": {
     "name": "Right twist",

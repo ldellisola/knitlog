@@ -21,9 +21,11 @@ JSON only. Errors are `{ "error": string }`, or `{ "problems": Problem[] }` with
 | `GET /api/state` | `ServerState`: everything, in one read |
 | `PUT /api/patterns/:id/:version` | Body: `Pattern`. 422 if `checkPattern` finds problems or the ids do not match the URL. 409 if that version exists with different content. Repeating it is harmless. Returns `StoredPattern` |
 | `DELETE /api/patterns/:id` | Deletes all versions. 409 if a project uses it. 204 also when it is already gone |
-| `PUT /api/projects/:id` | Body: `ProjectUpdate`. Merged with `mergeSettings`. 422 for problems that are not `isWarning`; 409 if the pattern version is not stored. Returns the merged `ProjectRecord` |
+| `PUT /api/projects/:id` | Body: `ProjectUpdate`. Merged with `mergeSettings`. Its progress only counts when the project is new here, with the times in `progressAt`. 422 for problems that are not `isWarning`; 409 if the pattern version is not stored. Returns the merged `ProjectRecord` |
 | `PATCH /api/projects/:id/progress` | Body: `ProgressPatch`. Merged with `mergeProgress`. 422 for unknown steps or bad values, 404 if the project is gone. Returns the merged `ProjectRecord` |
 | `DELETE /api/projects/:id` | 204, also when it is already gone |
+
+`ServerState.database` identifies the database. When it changes, the server lost its data, and each device sends everything it has instead of deleting it.
 
 Every write is safe to repeat, because the app retries after losing its connection.
 
