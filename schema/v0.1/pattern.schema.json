@@ -1,0 +1,844 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Format version 0.1. Draft: may change without compatibility until 1.0.",
+  "title": "Knitlog pattern",
+  "description": "A knitting pattern. All text is English; centimetres, millimetres and metres throughout.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "name",
+    "kind",
+    "sizes",
+    "needles",
+    "yarns",
+    "parts"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Raised whenever the pattern content changes."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "designer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "sweater",
+        "cardigan",
+        "vest",
+        "top",
+        "dress",
+        "skirt",
+        "trousers",
+        "hat",
+        "scarf",
+        "cowl",
+        "shawl",
+        "mittens",
+        "gloves",
+        "socks",
+        "blanket",
+        "toy",
+        "other"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "originalLanguage": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Set if the pattern was translated, e.g. no."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "sizes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Order matters: every per-size array follows it. Use [\"One size\"] when there is only one."
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "cm"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cm": {
+            "$ref": "#/$defs/number"
+          }
+        }
+      }
+    },
+    "gauge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stitches",
+        "overCm"
+      ],
+      "properties": {
+        "stitches": {
+          "type": "number"
+        },
+        "rows": {
+          "type": "number"
+        },
+        "overCm": {
+          "type": "number"
+        },
+        "needle": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+        },
+        "in": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "needles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "mm"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+          },
+          "mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "use": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "yarns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "weight",
+          "colour"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+          },
+          "weight": {
+            "enum": [
+              "lace",
+              "light-fingering",
+              "fingering",
+              "sport",
+              "dk",
+              "worsted",
+              "aran",
+              "bulky",
+              "super-bulky"
+            ]
+          },
+          "colour": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "hex"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "hex": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              }
+            }
+          },
+          "metres": {
+            "$ref": "#/$defs/number",
+            "description": "Length needed."
+          }
+        }
+      }
+    },
+    "background": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$",
+      "description": "Yarn used for chart cells without a yarn. Default: the first yarn."
+    },
+    "notions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "stitches": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/stitch"
+      },
+      "description": "Stitches not in the shared library (stitches.json)."
+    },
+    "stitchPatterns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stitchPattern"
+      }
+    },
+    "charts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/chart"
+      }
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/part"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+    },
+    "stitch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "abbr",
+        "uses",
+        "makes",
+        "instructions"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "abbr": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uses": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Stitches taken from the left needle."
+        },
+        "makes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Stitches left on the right needle."
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "description": "Chart cells covered. A 4-wide cable is written as its symbol four times in a row."
+        },
+        "instructions": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How to work it on a right-side row."
+        },
+        "wrongSide": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How to work it on a wrong-side row, if different."
+        }
+      }
+    },
+    "count": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "description": "One value for every size, or an array with one value per size in `sizes` order. null = does not apply to that size."
+    },
+    "number": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "description": "Like count, but decimals are allowed."
+    },
+    "value": {
+      "oneOf": [
+        {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "sizesFilter": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Only applies to these sizes. Omit for all sizes."
+    },
+    "worked": {
+      "enum": [
+        "round",
+        "flat"
+      ]
+    },
+    "chart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "legend",
+        "rows"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "legend": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1,
+            "maxLength": 1
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "stitch": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$",
+                "description": "Stitch id, default k (knit)."
+              },
+              "yarn": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$",
+                "description": "Yarn id, default is the background yarn."
+              }
+            }
+          },
+          "description": "What each symbol means."
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "One string per row, top row first as printed. Row 1 is the last string. Drawn as seen from the right side."
+        },
+        "firstRow": {
+          "enum": [
+            "right-side",
+            "wrong-side"
+          ],
+          "default": "right-side",
+          "description": "Which side row 1 is worked on when knitting flat."
+        },
+        "repeat": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "First and last column of the repeat. Columns count from the left, starting at 1."
+        },
+        "anchors": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": "Named columns, e.g. the centre of the sleeve."
+        }
+      }
+    },
+    "stitchPattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "rows"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "multiple": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Stitch count must be a multiple of this..."
+        },
+        "plus": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "...plus this many."
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Written rows in the order they are knitted."
+        }
+      }
+    },
+    "panel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stitches"
+      ],
+      "properties": {
+        "chart": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+        },
+        "stitchPattern": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+        },
+        "stitches": {
+          "$ref": "#/$defs/count"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "chart"
+          ]
+        },
+        {
+          "required": [
+            "stitchPattern"
+          ]
+        }
+      ]
+    },
+    "work": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "chart": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+        },
+        "stitchPattern": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+        },
+        "panels": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/panel"
+          },
+          "description": "Patterns side by side in the same row, in knitting order. Each repeats on its own row cycle."
+        },
+        "times": {
+          "$ref": "#/$defs/count",
+          "description": "Times to work it vertically, default 1."
+        },
+        "loop": {
+          "type": "boolean",
+          "description": "Keep repeating until the step ends."
+        },
+        "fit": {
+          "enum": [
+            "repeat",
+            "anchored"
+          ],
+          "default": "repeat",
+          "description": "repeat: stitch count must be a whole number of repeats. anchored: centred on `anchor`, partial repeats at the edges are fine."
+        },
+        "anchor": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Chart anchor to line up with."
+        },
+        "sizes": {
+          "$ref": "#/$defs/sizesFilter"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "chart"
+          ]
+        },
+        {
+          "required": [
+            "stitchPattern"
+          ]
+        },
+        {
+          "required": [
+            "panels"
+          ]
+        }
+      ]
+    },
+    "shaping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "start"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/value"
+          }
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Row of the step where it first happens."
+        },
+        "every": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Then every this many rows."
+        },
+        "times": {
+          "$ref": "#/$defs/count",
+          "description": "How often in total."
+        },
+        "change": {
+          "$ref": "#/$defs/count",
+          "description": "Stitches added (+) or removed (-) each time."
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "description": "Instead of times + change: a different change each time, e.g. -3, -2, -1. Same for all sizes."
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "times",
+            "change"
+          ]
+        },
+        {
+          "required": [
+            "changes"
+          ]
+        }
+      ]
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Instruction in English. {name} is replaced by values.name for the chosen size."
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/value"
+          }
+        },
+        "tip": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sizes": {
+          "$ref": "#/$defs/sizesFilter"
+        },
+        "worked": {
+          "$ref": "#/$defs/worked",
+          "description": "Overrides the part from here if this step differs."
+        },
+        "work": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/work"
+          },
+          "description": "Charts and stitch patterns, one after the other."
+        },
+        "rows": {
+          "$ref": "#/$defs/count",
+          "description": "Rows or rounds in the step. If omitted, it is the total of the charts in `work`."
+        },
+        "length": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cm",
+            "from"
+          ],
+          "properties": {
+            "cm": {
+              "$ref": "#/$defs/number"
+            },
+            "from": {
+              "enum": [
+                "step",
+                "part"
+              ],
+              "description": "Measure from the start of this step or of the whole part."
+            }
+          },
+          "description": "Work until it measures this."
+        },
+        "repeat": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "times"
+          ],
+          "properties": {
+            "times": {
+              "$ref": "#/$defs/count"
+            },
+            "change": {
+              "$ref": "#/$defs/count"
+            }
+          },
+          "description": "Something counted that is not tied to a row number, e.g. increase every 3 cm."
+        },
+        "shaping": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/shaping"
+          },
+          "description": "Happens on given rows while `work` continues. Shares the step's row counter."
+        },
+        "change": {
+          "$ref": "#/$defs/count",
+          "description": "One-off change in stitch count."
+        },
+        "resetsCount": {
+          "type": "boolean",
+          "description": "Stitches are cast on or picked up, so stitchCount does not follow from the previous step."
+        },
+        "stitchCount": {
+          "$ref": "#/$defs/count",
+          "description": "Stitches on the needle after the step."
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "worked",
+        "steps"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "make": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "description": "How many to knit, e.g. 2 sleeves. Tracked separately."
+        },
+        "worked": {
+          "$ref": "#/$defs/worked"
+        },
+        "startsFrom": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+          },
+          "minItems": 1,
+          "description": "Parts whose live stitches are joined to begin this one."
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        }
+      }
+    }
+  }
+}

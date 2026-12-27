@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "0.1",
+  "id": "fjord-scarf",
+  "version": 1,
+  "name": "Fjord scarf",
+  "kind": "scarf",
+  "description": "Original example for the knitlog format: lace and a cable side by side, knitted flat. Not test-knitted.",
+  "sizes": [
+    "Narrow",
+    "Wide"
+  ],
+  "measurements": [
+    {
+      "name": "Length",
+      "cm": 160
+    }
+  ],
+  "gauge": {
+    "stitches": 22,
+    "rows": 30,
+    "overCm": 10,
+    "needle": "main",
+    "in": "stockinette"
+  },
+  "needles": [
+    {
+      "id": "main",
+      "mm": 4
+    }
+  ],
+  "yarns": [
+    {
+      "id": "main",
+      "weight": "dk",
+      "colour": {
+        "name": "Fjord blue",
+        "hex": "#4F7C94"
+      }
+    }
+  ],
+  "notions": [
+    "Cable needle"
+  ],
+  "stitchPatterns": [
+    {
+      "id": "garter",
+      "name": "Garter stitch",
+      "rows": [
+        "Knit"
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "lace",
+      "legend": {
+        ".": {
+          "stitch": "k"
+        },
+        "o": {
+          "stitch": "yo"
+        },
+        "R": {
+          "stitch": "k2tog"
+        },
+        "L": {
+          "stitch": "ssk"
+        }
+      },
+      "rows": [
+        "......",
+        "......",
+        "......",
+        "oR.Lo."
+      ],
+      "repeat": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "cable",
+      "legend": {
+        ".": {
+          "stitch": "k"
+        },
+        "-": {
+          "stitch": "p"
+        },
+        "F": {
+          "stitch": "c4f"
+        }
+      },
+      "rows": [
+        "-....-",
+        "-....-",
+        "-....-",
+        "-....-",
+        "-....-",
+        "-FFFF-"
+      ],
+      "repeat": [
+        1,
+        6
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "scarf",
+      "name": "Scarf",
+      "worked": "flat",
+      "steps": [
+        {
+          "id": "cast-on",
+          "text": "Cast on {sts} sts.",
+          "values": {
+            "sts": [
+              26,
+              38
+            ]
+          },
+          "stitchCount": [
+            26,
+            38
+          ]
+        },
+        {
+          "id": "lower-border",
+          "text": "Work 6 rows of garter stitch.",
+          "work": [
+            {
+              "stitchPattern": "garter",
+              "loop": true
+            }
+          ],
+          "rows": 6
+        },
+        {
+          "id": "main",
+          "text": "Work the panels across until the scarf measures {cm} cm, ending after a wrong-side row.",
+          "values": {
+            "cm": 158
+          },
+          "work": [
+            {
+              "panels": [
+                {
+                  "stitchPattern": "garter",
+                  "stitches": 4
+                },
+                {
+                  "chart": "lace",
+                  "stitches": [
+                    12,
+                    24
+                  ]
+                },
+                {
+                  "chart": "cable",
+                  "stitches": 6
+                },
+                {
+                  "stitchPattern": "garter",
+                  "stitches": 4
+                }
+              ],
+              "loop": true
+            }
+          ],
+          "length": {
+            "cm": 158,
+            "from": "part"
+          },
+          "stitchCount": [
+            26,
+            38
+          ]
+        },
+        {
+          "id": "upper-border",
+          "text": "Work 6 rows of garter stitch.",
+          "work": [
+            {
+              "stitchPattern": "garter",
+              "loop": true
+            }
+          ],
+          "rows": 6
+        },
+        {
+          "id": "bind-off",
+          "text": "Bind off loosely, weave in the ends and block.",
+          "change": [
+            -26,
+            -38
+          ],
+          "stitchCount": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Format version 0.1. Draft: may change without compatibility until 1.0.",
+  "title": "Knitlog project",
+  "description": "One knitting of a pattern: chosen size, real materials, personal changes and progress.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "patternId",
+    "patternVersion",
+    "size",
+    "status"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+    },
+    "patternId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+    },
+    "patternVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "size": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "active",
+        "paused",
+        "finished",
+        "abandoned"
+      ]
+    },
+    "startedOn": {
+      "type": "string",
+      "format": "date"
+    },
+    "finishedOn": {
+      "type": "string",
+      "format": "date"
+    },
+    "yarns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "for"
+        ],
+        "properties": {
+          "for": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$",
+            "description": "Yarn id in the pattern."
+          },
+          "brand": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "shade": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hex": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "fibre": {
+            "type": "string",
+            "minLength": 1
+          },
+          "metresPerBall": {
+            "type": "number"
+          },
+          "gramsPerBall": {
+            "type": "number"
+          },
+          "balls": {
+            "type": "number"
+          },
+          "dyeLot": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "needles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "for",
+          "mm"
+        ],
+        "properties": {
+          "for": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+          },
+          "mm": {
+            "type": "number"
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "overrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "part",
+          "step",
+          "field",
+          "value"
+        ],
+        "properties": {
+          "part": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+          },
+          "step": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+          },
+          "field": {
+            "type": "string",
+            "pattern": "^(text|rows|length\\.cm|repeat\\.times|repeat\\.change|change|stitchCount|values\\.[A-Za-z][A-Za-z0-9]*|shaping\\.[0-9]+\\.(start|every|times|change))$",
+            "description": "Which step field to replace."
+          },
+          "value": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "Personal changes, for the chosen size only. The pattern itself stays untouched."
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "on": {
+            "type": "string",
+            "format": "date"
+          },
+          "part": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+          },
+          "step": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+          }
+        }
+      }
+    },
+    "progress": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9-]+#[1-9][0-9]*/[A-Za-z0-9-]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "done": {
+            "type": "boolean"
+          },
+          "row": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Rows finished in the step."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Repeats finished in the step."
+          }
+        }
+      },
+      "description": "Keyed part#copy/step, e.g. sleeve#2/increase."
+    }
+  }
+}

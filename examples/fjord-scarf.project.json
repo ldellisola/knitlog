@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "0.1",
+  "id": "my-fjord-scarf",
+  "patternId": "fjord-scarf",
+  "patternVersion": 1,
+  "size": "Wide",
+  "status": "active",
+  "startedOn": "2026-12-27",
+  "yarns": [
+    {
+      "for": "main",
+      "brand": "Example Yarns",
+      "name": "Soft DK",
+      "shade": "12 Dusty green",
+      "hex": "#6F8F7A",
+      "fibre": "100% wool",
+      "metresPerBall": 110,
+      "gramsPerBall": 50,
+      "balls": 5
+    }
+  ],
+  "needles": [
+    {
+      "for": "main",
+      "mm": 3.75
+    }
+  ],
+  "overrides": [
+    {
+      "part": "scarf",
+      "step": "main",
+      "field": "length.cm",
+      "value": 180,
+      "reason": "I want it longer"
+    },
+    {
+      "part": "scarf",
+      "step": "main",
+      "field": "values.cm",
+      "value": 180
+    }
+  ],
+  "notes": [
+    {
+      "text": "Row 1 of the lace is easier with stitch markers between repeats.",
+      "on": "2026-12-27",
+      "part": "scarf",
+      "step": "main"
+    }
+  ],
+  "progress": {
+    "scarf#1/cast-on": {
+      "done": true
+    },
+    "scarf#1/lower-border": {
+      "done": true,
+      "row": 6
+    },
+    "scarf#1/main": {
+      "row": 14
+    }
+  }
+}
