@@ -1,5 +1,6 @@
 import { checkPattern, samePattern, type Pattern, type ProjectRecord } from "@knitlog/core";
 import { openDatabase, type Loaded } from "./db.ts";
+import { openJournal } from "./journal.ts";
 import { addPattern, emptyState, fixTimes, nextVersion, patternKey, removePattern, removeProject, saveProject, setProgress, type State } from "./state.ts";
 import { createSync } from "./sync.ts";
 import type { DataStore, ImportResult, Snapshot, SyncStatus } from "./types.ts";
@@ -33,6 +34,7 @@ interface Queued {
 
 export function createStore({ name = "knitlog", fetch = (...args) => globalThis.fetch(...args), delay = 500 }: StoreOptions = {}): LocalStore {
   const db = openDatabase(name);
+  const journal = openJournal(name);
   const channel = new BroadcastChannel(name);
   const listeners = new Set<() => void>();
   const closing = new AbortController();
@@ -181,8 +183,10 @@ export function createStore({ name = "knitlog", fetch = (...args) => globalThis.
     else schedule(status.state === "synced" && sync.hasWork() ? delay : POLL);
   }
 
-  const loaded = db.update(undefined, (state) => state).then((result) => {
+  const missed = journal.recover();
+  const loaded = db.update(undefined, missed.apply).then((result) => {
     stored = result;
+    missed.clear();
     publish();
   });
   void startSync();
@@ -234,7 +238,12 @@ export function createStore({ name = "knitlog", fetch = (...args) => globalThis.
 
     async setProgress(projectId, key, progress) {
       const copy = { ...progress };
-      await change(projectId, (state, at) => setProgress(state, projectId, key, copy, at));
+      if (!stored) await loaded;
+      const saving = change(projectId, (state, at) => setProgress(state, projectId, key, copy, at));
+      const at = view.projects.get(projectId)?.progressAt[key];
+      const saved = at !== undefined ? journal.add({ id: projectId, step: key, progress: copy, at }) : undefined;
+      await saving;
+      saved?.();
     },
 
     deleteProject: (id) => act((state) => removeProject(state, id)),

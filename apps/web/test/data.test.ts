@@ -71,6 +71,38 @@ test("importing", async () => {
   expect(versions(store)).toEqual([1, 4, 5]);
 });
 
+test("a tap survives a page that closes before the database has it", async () => {
+  const store = await withProject();
+  await store.setProgress("p", CAST_ON, { done: true });
+  await store.setProgress("p", MAIN, { row: 4 });
+  expect(localStorage).toHaveLength(0);
+
+  // What closing does: the unfinished write is dropped.
+  const database = vi.spyOn(IDBDatabase.prototype, "transaction").mockImplementation(() => {
+    throw new Error("closing");
+  });
+  await expect(store.setProgress("p", MAIN, { row: 5 })).rejects.toThrow("closing");
+  store.close();
+  database.mockRestore();
+
+  const reloaded = await ready(open());
+  expect(progress(reloaded)).toEqual({ [CAST_ON]: { done: true }, [MAIN]: { row: 5 } });
+  expect(localStorage).toHaveLength(0);
+  await reloaded.syncNow();
+  expect(remote()?.project.progress?.[MAIN]).toEqual({ row: 5 });
+});
+
+test("a recovered tap does not replace something newer", async () => {
+  const store = await withProject();
+  await store.setProgress("p", MAIN, { row: 9 });
+  store.close();
+  const tap = { id: "p", step: MAIN, progress: { row: 3 }, at: "2020-01-01T00:00:00.000Z" };
+  localStorage.setItem(`${testNumber}-phone:tap:p/${MAIN}`, JSON.stringify(tap));
+  localStorage.setItem(`${testNumber}-phone:tap:gone/${MAIN}`, JSON.stringify({ ...tap, id: "gone" }));
+  expect(progress(await ready(open()))?.[MAIN]).toEqual({ row: 9 });
+  expect(localStorage).toHaveLength(0);
+});
+
 test("changes made offline survive a reload and then sync", async () => {
   server.offline = true;
   const before = await ready(open());
