@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkPattern, resolvePattern, stitchLibrary, type Chart, type Pattern } from "@knitlog/core";
-import { abbreviation, rowStitches, withProjectYarns, writtenRow } from "../src/knit/chart.ts";
+import { abbreviation, copiesToDraw, rowStitches, widestPanel, withProjectYarns, writtenRow } from "../src/knit/chart.ts";
 import { crossing } from "../src/knit/StitchSymbol.tsx";
 import { scarf, yoke, yokeProject } from "./knit-fixtures.ts";
 
@@ -9,6 +9,32 @@ const lace = scarf.charts![0]!;
 const cable = scarf.charts![1]!;
 const RS = "right-side";
 const WS = "wrong-side";
+
+describe("copiesToDraw", () => {
+  const plain = { ".": { stitch: "k" }, R: { stitch: "k2tog" }, _: { stitch: "none" } };
+
+  it("draws neighbouring repeats, fewer when the repeat is wide", () => {
+    expect(copiesToDraw(scarf, chart({ legend: plain, rows: ["......"] }))).toBe(3);
+    expect(copiesToDraw(scarf, chart({ legend: plain, rows: [".".repeat(18)] }))).toBe(2);
+    expect(copiesToDraw(scarf, chart({ legend: plain, rows: [".".repeat(18)], repeat: [2, 7] }))).toBe(3);
+  });
+
+  it("never draws more repeats than are knitted", () => {
+    expect(copiesToDraw(scarf, cable, 1, 6)).toBe(1);
+    expect(copiesToDraw(scarf, lace, 1, 12)).toBe(2);
+    expect(copiesToDraw(scarf, lace, 1, 24)).toBe(3);
+  });
+
+  it("draws a wedge once", () => {
+    expect(copiesToDraw(scarf, chart({ legend: plain, rows: ["_...", "_R.."] }))).toBe(1);
+  });
+
+  it("knows the width of a chart that is only used in panels", () => {
+    const wide = resolvePattern(scarf, "Wide");
+    expect([lace, cable].map((c) => widestPanel(wide, c))).toEqual([24, 6]);
+    expect(widestPanel(resolvePattern(yoke, yoke.sizes[0]!), yoke.charts![0]!)).toBeUndefined();
+  });
+});
 
 describe("writtenRow", () => {
   it("reads right-side rows right to left", () => {

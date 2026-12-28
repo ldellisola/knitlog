@@ -2,6 +2,7 @@ import { useId, type ReactNode } from "react";
 import { libraryFor, resolvePattern, type Pattern, type ResolvedPattern, type ResolvedStep } from "@knitlog/core";
 import { Link, useParams, useSearchParams } from "react-router";
 import { findPattern, useSnapshot } from "../data/context.tsx";
+import { widestPanel } from "../knit/chart.ts";
 import { ChartView } from "../knit/ChartView.tsx";
 import { signedStitches } from "../knit/steps.ts";
 import { downloadJson } from "../ui/files.ts";
@@ -73,7 +74,7 @@ export default function PatternView() {
         <Section title="Charts">
           {resolved.charts.map((chart) => (
             <div key={chart.id} id={`chart-${chart.id}`} className="sc-chart">
-              <ChartView pattern={resolved} chart={chart} />
+              <ChartView pattern={resolved} chart={chart} stitches={widestPanel(resolved, chart)} />
             </div>
           ))}
         </Section>

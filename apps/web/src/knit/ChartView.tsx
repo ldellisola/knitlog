@@ -1,6 +1,6 @@
 import { useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Chart } from "@knitlog/core";
-import { inkOn, isColourwork, isFlat, rowStitches, symbolsIn, writtenRow, type AnyPattern, type ChartStitch, type Side } from "./chart.ts";
+import { copiesToDraw, inkOn, isColourwork, isFlat, rowStitches, symbolsIn, writtenRow, type AnyPattern, type ChartStitch, type Side } from "./chart.ts";
 import { CELL, StitchSymbol } from "./StitchSymbol.tsx";
 import "./chart.css";
 
@@ -17,21 +17,39 @@ interface Props {
   currentSide?: Side;
   /** Whether the current step is knitted flat. Judged by the whole pattern when left out. */
   flat?: boolean;
+  /** Stitches the chart is worked over, on the current row or else the first. Leave out when not known. */
+  stitches?: number;
   /** Shown instead of the name. */
   heading?: ReactNode;
   /** Shown below the chart, above the key. */
   children?: ReactNode;
 }
 
-export function ChartView({ pattern, chart, currentRow, currentSide, flat: stepIsFlat, heading, children }: Props) {
+export function ChartView({ pattern, chart, currentRow, currentSide, flat: stepIsFlat, stitches: across, heading, children }: Props) {
   const [zoom, setZoom] = useState(2);
   const scroller = useRef<HTMLDivElement>(null);
   const height = chart.rows.length;
-  const columns = [...chart.rows[0]!].length;
+  const ownColumns = [...chart.rows[0]!].length;
+  const [from, to] = chart.repeat ?? [1, ownColumns];
+  const copies = copiesToDraw(pattern, chart, currentRow, across);
+  const shift = to - from + 1;
+  const columns = ownColumns + (copies - 1) * shift;
+  // The copy that carries the marks: the middle one of three, or the right one of two.
+  const marked = Math.floor(copies / 2) * shift;
   const name = chart.name ?? chart.id;
 
   const flat = useMemo(() => stepIsFlat ?? isFlat(pattern, chart), [pattern, chart, stepIsFlat]);
-  const rows = useMemo(() => chart.rows.map((_, i) => rowStitches(pattern, chart, height - i)), [pattern, chart, height]);
+  const rows = useMemo(
+    () =>
+      chart.rows.map((_, i) =>
+        rowStitches(pattern, chart, height - i).flatMap((s) => {
+          if (s.column < from) return [s];
+          if (s.column > to) return [{ ...s, column: s.column + (copies - 1) * shift }];
+          return Array.from({ length: copies }, (_, copy) => ({ ...s, column: s.column + copy * shift }));
+        }),
+      ),
+    [pattern, chart, height, from, to, copies, shift],
+  );
   const fillOf = (yarn: string) => pattern.yarns.find((y) => y.id === yarn)!.colour.hex;
 
   const sideOf = (row: number): Side => {
@@ -44,9 +62,15 @@ export function ChartView({ pattern, chart, currentRow, currentSide, flat: stepI
 
   const left = flat && height > 1 ? GUTTER : side === "wrong-side" ? GUTTER : 4;
   const width = left + columns * CELL + GUTTER;
-  const anchors = Object.entries(chart.anchors ?? {});
+  const anchors = new Map<number, string>();
+  for (const [anchor, own] of Object.entries(chart.anchors ?? {})) {
+    const column = own + (own < from ? 0 : own > to ? (copies - 1) * shift : marked);
+    anchors.set(column, anchors.has(column) ? `${anchors.get(column)}, ${anchor}` : anchor);
+  }
+  const showRepeat = chart.repeat !== undefined || copies > 1;
   const chartBottom = height * CELL + 3;
-  const total = chartBottom + (chart.repeat ? STRIP : 0) + (anchors.length ? STRIP : 0) + 2;
+  const total = chartBottom + (showRepeat ? STRIP : 0) + (anchors.size ? STRIP : 0) + 2;
+  const repeatTop = shift < ownColumns ? 2 : chartBottom + 1;
   const units = width / CELL;
 
   // Keep the current row in view, at the end where it starts.
@@ -60,7 +84,7 @@ export function ChartView({ pattern, chart, currentRow, currentSide, flat: stepI
 
   const x = (column: number) => left + (column - 1) * CELL;
   const label =
-    `${name} chart, ${columns} columns, ${height} ${height === 1 ? "row" : "rows"}.` +
+    `${name} chart, ${ownColumns} columns, ${height} ${height === 1 ? "row" : "rows"}${copies > 1 ? `, repeat drawn ${copies} times` : ""}.` +
     (currentRow !== undefined ? ` Row ${currentRow}: ${writtenRow(pattern, chart, currentRow, side!)}` : "");
 
   return (
@@ -83,7 +107,7 @@ export function ChartView({ pattern, chart, currentRow, currentSide, flat: stepI
           role="img"
           aria-label={label}
           viewBox={`0 0 ${width} ${total}`}
-          style={{ width: `calc(clamp(${units * 18}px, 100%, ${units * 30}px) * ${ZOOMS[zoom]})` }}
+          style={{ width: `calc(clamp(${units * 16}px, 100%, ${units * 30}px) * ${ZOOMS[zoom]})` }}
         >
           {rows.map((stitches, i) => {
             const row = height - i;
@@ -109,15 +133,16 @@ export function ChartView({ pattern, chart, currentRow, currentSide, flat: stepI
             );
           })}
 
-          {chart.repeat && (
+          {showRepeat && (
             <g className="kn-chart-repeat">
-              <path d={`M${x(chart.repeat[0])} 2V${chartBottom + 6}H${x(chart.repeat[1] + 1)}V2`} />
-              <text x={(x(chart.repeat[0]) + x(chart.repeat[1] + 1)) / 2} y={chartBottom + 17} textAnchor="middle">
+              {/* Lines through the chart only where they set off edge stitches: otherwise they would cut the motif. */}
+              <path d={`M${x(from + marked)} ${repeatTop}V${chartBottom + 6}H${x(to + 1 + marked)}V${repeatTop}`} />
+              <text x={(x(from + marked) + x(to + 1 + marked)) / 2} y={chartBottom + 17} textAnchor="middle">
                 Repeat
               </text>
             </g>
           )}
-          {anchors.map(([anchor, column]) => {
+          {[...anchors].map(([column, anchor]) => {
             const middle = x(column) + CELL / 2;
             const top = total - STRIP;
             // Near an edge the label grows inwards, so it is not cut off.

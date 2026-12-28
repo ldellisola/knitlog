@@ -81,7 +81,7 @@ export function PatternRows({ pattern, step, rows, showWritten }: Props) {
     return (
       <li key={id} className="kn-panel">
         {chart ? (
-          <ChartView pattern={pattern} chart={chart} currentRow={row.row} currentSide={row.side} flat={step.worked === "flat"} heading={heading}>
+          <ChartView pattern={pattern} chart={chart} currentRow={row.row} currentSide={row.side} flat={step.worked === "flat"} stitches={row.stitches} heading={heading}>
             {/* Without the words on screen, the chart still reads them to screen readers. */}
             {showWritten && <p className="kn-written">{words}</p>}
             {work?.fit === "anchored" && (

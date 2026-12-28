@@ -33,6 +33,29 @@ export function rowStitches(pattern: AnyPattern, chart: Chart, row: number): Cha
   return found;
 }
 
+/**
+ * How many times to draw the repeat of a chart. A motif that crosses the edge of the repeat only shows next to another
+ * one. `stitches` is the width at the start of `row`, if known: a repeat worked once is drawn once.
+ */
+export function copiesToDraw(pattern: AnyPattern, chart: Chart, row = 1, stitches?: number): number {
+  const rows = measureChart(chart, libraryFor(pattern));
+  const { repeatUses } = rows[0]!;
+  // A repeat that grows or shrinks is a wedge, and wedges do not fit side by side.
+  if (repeatUses !== rows.at(-1)!.repeatMakes) return 1;
+  const [from, to] = chart.repeat ?? [1, chart.rows[0]!.length];
+  const enough = to - from < 12 ? 3 : 2;
+  const real = stitches === undefined ? undefined : repeatsAcross(rows[row - 1]!, stitches);
+  return Math.max(1, Math.min(enough, real ?? enough));
+}
+
+/** The most stitches a chart is worked over, or undefined when it is not only used in panels. */
+export function widestPanel(pattern: ResolvedPattern, chart: Chart): number | undefined {
+  const works = pattern.parts.flatMap((p) => p.steps).flatMap((s) => s.work);
+  if (works.some((w) => w.chart === chart.id)) return undefined;
+  const widths = works.flatMap((w) => w.panels ?? []).filter((p) => p.chart === chart.id).map((p) => p.stitches);
+  return widths.length ? Math.max(...widths) : undefined;
+}
+
 /** Every different stitch and yarn combination in a chart, bottom row first. */
 export function symbolsIn(pattern: AnyPattern, chart: Chart): ChartStitch[] {
   const seen = new Map<string, ChartStitch>();
