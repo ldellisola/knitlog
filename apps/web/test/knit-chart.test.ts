@@ -62,6 +62,17 @@ describe("writtenRow", () => {
     expect(writtenRow(scarf, edged, 1, RS, 8)).toBe("k1, [p2, k1] 2 times, sl 1");
   });
 
+  it("says the shortest sequence that repeats", () => {
+    const legend = { ".": {}, x: { yarn: yoke.yarns[1]!.id } };
+    const [one, two] = yoke.yarns.map((y) => y.colour.name.toLowerCase());
+    const say = (row: string, extra: Partial<Chart> = {}, stitches?: number) => writtenRow(yoke, chart({ legend, rows: [row], ...extra }), 1, RS, stitches);
+    expect(say("x.".repeat(9))).toBe(`*1 ${one}, 1 ${two}; repeat from *`);
+    expect(say("x.".repeat(9), {}, 36)).toBe(`[1 ${one}, 1 ${two}] 18 times`);
+    expect(say(".xxx..")).toBe(`*2 ${one}, 3 ${two}, 1 ${one}; repeat from *`);
+    expect(say("x.x.x")).toBe(`*1 ${two}, 1 ${one}, 1 ${two}, 1 ${one}, 1 ${two}; repeat from *`);
+    expect(say("xx.x.x.", { repeat: [2, 7] })).toBe(`*1 ${one}, 1 ${two}; repeat from *, end 1 ${two}`);
+  });
+
   it("sums up a row with only one kind of stitch", () => {
     expect(writtenRow(scarf, lace, 2, WS, 24)).toBe("p24");
     expect(writtenRow(scarf, lace, 2, WS)).toBe("p to the end");
@@ -70,8 +81,8 @@ describe("writtenRow", () => {
 
   it("names colours in colourwork, and says when they are purled", () => {
     const terns = { ...yoke.charts![0]!, repeat: undefined };
-    expect(writtenRow(yoke, terns, 13, RS, 12)).toBe("2 navy, 1 cream, 2 navy, 1 cream, 2 navy, 1 cream, 2 navy, 1 cream");
-    expect(writtenRow(yoke, terns, 13, WS, 12)).toMatch(/^Purl: 1 cream, 2 navy/);
+    expect(writtenRow(yoke, terns, 13, RS, 12)).toBe("[2 navy, 1 cream] 4 times");
+    expect(writtenRow(yoke, terns, 13, WS, 12)).toBe("Purl: [1 cream, 2 navy] 4 times");
     const mixed = chart({ legend: { ".": {}, x: { yarn: "cream" }, R: { stitch: "k2tog", yarn: "cream" } }, rows: ["Rx.."] });
     expect(writtenRow(yoke, mixed, 1, RS, 5)).toBe("k2 navy, k1 cream, k2tog cream");
   });

@@ -130,6 +130,15 @@ function sayRun({ abbr, yarn, count }: Run, plain: string | undefined): string {
   return yarn ? `${text} ${yarn}` : text;
 }
 
+/** The shortest sequence that a row is made of, such as 1 navy, 1 cream out of a repeat of 18 stitches. */
+function shortest(stitches: ChartStitch[]): ChartStitch[] {
+  const same = (a: ChartStitch, b: ChartStitch) => a.id === b.id && a.yarn === b.yarn;
+  // Stitches that are all the same stay together: "k6" says more than "k1; repeat".
+  if (stitches.every((s) => same(s, stitches[0]!))) return stitches;
+  const length = stitches.findIndex((_, n) => n > 0 && stitches.length % n === 0 && stitches.every((s, i) => same(s, stitches[i % n]!)));
+  return length < 0 ? stitches : stitches.slice(0, length);
+}
+
 /**
  * One chart row in words, in the order it is knitted: right to left on the right side,
  * left to right and with wrong-side stitches on the wrong side. `stitches` is the width at the start of that row.
@@ -147,9 +156,12 @@ export function writtenRow(pattern: AnyPattern, chart: Chart, row: number, side:
   // In plain colourwork only the colours are worth reading out.
   const plain = colour && all.every((s) => s.id === "k") ? (side === "right-side" ? "k" : "p") : undefined;
   const prefix = plain === "p" ? "Purl: " : "";
-  const times = stitches === undefined ? undefined : repeatsAcross(measureChart(chart, libraryFor(pattern))[row - 1]!, stitches) || undefined;
+  const repeat = inOrder.filter((s) => !isLeft(s) && !isRight(s));
+  const sequence = shortest(repeat);
+  const across = stitches === undefined ? undefined : repeatsAcross(measureChart(chart, libraryFor(pattern))[row - 1]!, stitches) || undefined;
+  const times = across && across * (repeat.length / sequence.length);
 
-  const groups = [inOrder.filter(isFirst), inOrder.filter((s) => !isLeft(s) && !isRight(s)), inOrder.filter(isLast)].map((g) => runs(g, side, yarnName));
+  const groups = [inOrder.filter(isFirst), sequence, inOrder.filter(isLast)].map((g) => runs(g, side, yarnName));
   const [first, middle, last] = groups as [Run[], Run[], Run[]];
 
   const whole = runs(inOrder, side, yarnName);
