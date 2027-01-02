@@ -1,6 +1,6 @@
 import { libraryFor, measureChart, repeatsAcross, stitchesAfter, type ChartRow } from "./charts.ts";
 import { applyOverride, pick, placeholders, resolvePattern, type ResolvedPattern, type ResolvedStep, type ResolvedWork } from "./resolve.ts";
-import { describeSchemaError, matchesPatternSchema, matchesProjectSchema } from "./schema.ts";
+import { describeSchemaError, patternSchemaErrors, projectSchemaErrors } from "./schema.ts";
 import type { Override, Pattern, Project, Step, Values, Work } from "./types.ts";
 
 export interface Problem {
@@ -19,7 +19,8 @@ type Report = (where: string, message: string) => void;
 
 /** Every problem in a pattern; an empty list means it is good to knit. */
 export function checkPattern(input: unknown): Problem[] {
-  if (!matchesPatternSchema(input)) return (matchesPatternSchema.errors ?? []).map(describeSchemaError);
+  const errors = patternSchemaErrors(input);
+  if (errors.length) return errors.map(describeSchemaError);
   const pattern = input as unknown as Pattern;
 
   const problems: Problem[] = [];
@@ -34,7 +35,8 @@ export function checkPattern(input: unknown): Problem[] {
 
 /** Problems in a project, including anything its overrides break. The pattern must itself be valid. */
 export function checkProject(pattern: Pattern, input: unknown): Problem[] {
-  if (!matchesProjectSchema(input)) return (matchesProjectSchema.errors ?? []).map(describeSchemaError);
+  const errors = projectSchemaErrors(input);
+  if (errors.length) return errors.map(describeSchemaError);
   const project = input as unknown as Project;
 
   const problems: Problem[] = [];

@@ -10,14 +10,18 @@ import { RouterProvider } from "react-router/dom";
 import { StoreProvider } from "./data/context.tsx";
 import { createStore } from "./data/store.ts";
 import { routes } from "./routes.tsx";
+import { LaunchScreen } from "./ui/LaunchScreen.tsx";
+import { returnToPlace } from "./ui/lastPlace.ts";
 import { ErrorBoundary, RouteCrash } from "./ui/ErrorBoundary.tsx";
 
+returnToPlace();
 const router = createBrowserRouter([{ errorElement: <RouteCrash />, children: routes }]);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ErrorBoundary>
       <StoreProvider store={createStore()}>
+        <LaunchScreen />
         <RouterProvider router={router} />
       </StoreProvider>
     </ErrorBoundary>

@@ -6,6 +6,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  touch-action: manipulation; /* no zoom on a double tap; pinching still works */
   scroll-padding-block: 5rem;
 }
 
@@ -42,6 +43,17 @@ textarea {
   color: inherit;
 }
 
+button,
+summary,
+nav {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+::view-transition-group(root) {
+  animation-duration: 0.14s;
+}
+
 a {
   color: var(--accent);
   text-underline-offset: 0.2em;
@@ -53,6 +65,11 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
   *,
   *::before,
   *::after {
@@ -77,6 +94,9 @@ a {
   text-align: center;
   text-decoration: none;
   cursor: pointer;
+}
+.ui-btn:active {
+  opacity: 0.7;
 }
 .ui-btn:hover {
   background: var(--chip);

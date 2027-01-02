@@ -1,7 +1,9 @@
-import { Component, type ReactNode } from "react";
+import { Component, useEffect, type ReactNode } from "react";
 import { useRouteError } from "react-router";
+import { forgetPlace } from "./lastPlace.ts";
 
 function Crash({ error }: { error: unknown }) {
+  useEffect(forgetPlace, []);
   return (
     <main className="ui-crash">
       <h1>Something went wrong</h1>

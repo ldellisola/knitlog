@@ -108,7 +108,7 @@ function ActiveProject({ project }: { project: Project }) {
         )}
         <div className="ui-actions sc-project-actions">
           {next ? (
-            <Link className="ui-btn ui-btn-primary" to={`/projects/${project.id}`} aria-label={`Continue ${name}`}>
+            <Link className="ui-btn ui-btn-primary" to={`/projects/${project.id}`} viewTransition aria-label={`Continue ${name}`}>
               {done || next.at ? "Continue" : "Start knitting"}
             </Link>
           ) : (

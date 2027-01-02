@@ -11,6 +11,8 @@ skill/          Claude skill that turns a pattern into our JSON, with a bundled 
 
 Business rules live in `packages/core` only. The API and the app never re-implement a check or a merge.
 
+Phones close installed apps in the background. The app therefore opens at the page where it was left (`ui/lastPlace.ts`), behind a launch screen that matches the iPhone launch images. After changing the icon or the list of iPhones in `vite.config.ts`, run `node apps/web/launch-images.mjs`.
+
 ## API
 
 JSON only. Errors are `{ "error": string }`, or `{ "problems": Problem[] }` with status 422.
